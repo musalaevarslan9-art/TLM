@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#05070B" />
+  <title>ASCEND OS — 120 Days Protocol</title>
+  <style>
+    :root {
+      --bg-void: #05070B;
+      --bg-elevated: rgba(13, 18, 28, 0.72);
+      --bg-glass: rgba(17, 24, 39, 0.56);
+      --bg-glass-strong: rgba(11, 15, 24, 0.86);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(16, 185, 129, 0.35);
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --cyan: #06B6D4;
+      --cyan-dim: rgba(6, 182, 212, 0.16);
+      --amber: #F59E0B;
+      --danger: #EF4444;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Video Factory OS Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(6, 182, 212, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        #05070B;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 92px);
+    }
+
+    /* Liquid Glass Card */
+    .glass {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.35s var(--spring), border-color 0.25s ease;
+    }
+
+    .glass-sm {
+      background: rgba(15, 21, 33, 0.65);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+    }
+
+    /* Top Header (MSK Clock & Day Status) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: calc(var(--safe-top) + 6px);
+      z-index: 30;
+      background: rgba(8, 12, 20, 0.82);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #F8FAFC, #34D399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .msk-date {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    .clock-block {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .msk-time {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .msk-time span {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      padding: 2px 5px;
+      border-radius: 6px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .reset-timer {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab Views */
+    .tab-view {
+      display: none;
+      animation: viewEnter 0.36s var(--smooth);
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 2px 10px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+    }
+
+    .section-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Progress Card */
+    .hero-card {
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-heading {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* SVG Ring */
+    .ring-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 82px;
+      height: 82px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 7;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#emeraldGrad);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 226.2;
+      stroke-dashoffset: 226.2;
+      transition: stroke-dashoffset 0.6s var(--spring);
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .ring-txt {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .start-date-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .start-date-info {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .start-date-info strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .date-picker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--cyan);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .date-picker-btn input[type="date"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Interactive Trackers Grid */
+    .tracker-card {
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .tracker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .tracker-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      flex-shrink: 0;
+    }
+
+    .icon-box.cyan {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.26);
+    }
+
+    .icon-box.amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.26);
+    }
+
+    .tracker-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tracker-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .tracker-val {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--emerald-bright);
+    }
+
+    .tracker-val.cyan {
+      color: var(--cyan);
+    }
+
+    /* Progress Bar */
+    .bar-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      transition: width 0.4s var(--spring);
+    }
+
+    .bar-fill.cyan {
+      background: linear-gradient(90deg, #0284C7, #22D3EE);
+    }
+
+    /* Water Glasses Visual */
+    .glasses-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .glass-cup {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      background: rgba(255, 255, 255, 0.03);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), border-color 0.2s;
+    }
+
+    .glass-cup:active {
+      transform: scale(0.9);
+    }
+
+    .glass-cup.filled {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), rgba(6, 182, 212, 0.85));
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+    }
+
+    /* Action Buttons Row */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 68px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    .pill-btn.primary {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--emerald-bright);
+    }
+
+    .pill-btn.cyan {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: rgba(6, 182, 212, 0.4);
+      color: #67E8F9;
+    }
+
+    .pill-btn.ghost {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist Items */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+
+    .check-item:active {
+      transform: scale(0.985);
+    }
+
+    .check-item.done {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s var(--spring);
+      color: transparent;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .check-item.done .check-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #04130D;
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+
+    .check-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+
+    .check-item.done .check-label {
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
+    .check-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .check-kcal {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 120-Day Motivational Cube Grid */
+    .cubes-card {
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .cubes-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot i {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .cubes-grid {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 5px;
+    }
+
+    .cube {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.2s;
+      position: relative;
+    }
+
+    .cube:hover, .cube:active {
+      transform: scale(1.25);
+      z-index: 2;
+    }
+
+    .cube.full {
+      background: var(--emerald);
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+    }
+
+    .cube.partial {
+      background: rgba(16, 185, 129, 0.35);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .cube.missed {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .cube.today {
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.65);
+    }
+
+    .cube-inspector {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .cube-inspector strong {
+      color: var(--text-primary);
+    }
+
+    /* Segmented Control (iOS style) */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(10, 14, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s var(--smooth);
+    }
+
+    .seg-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-bright);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Meal Cards with Photos */
+    .meal-card {
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .meal-media {
+      position: relative;
+      height: 156px;
+      background: linear-gradient(135deg, #0D1726, #0A221D);
+      overflow: hidden;
+    }
+
+    .meal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88) contrast(1.06);
+    }
+
+    .meal-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.12) 60%, #090D16);
+      color: var(--text-primary);
+      font-size: 36px;
+    }
+
+    .meal-fallback span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+    }
+
+    .meal-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 11, 0.15) 0%, rgba(5, 7, 11, 0.88) 100%);
+    }
+
+    .meal-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .meal-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    .meal-name {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .meal-macros-pill {
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meal-body {
+      padding: 14px 16px 16px;
+    }
+
+    .ingredient-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .ingredient-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+    }
+
+    .ingredient-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ing-weight {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .macro-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .macro-strip div span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .macro-strip div strong {
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    /* Cooking Cycle Cards */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cycle-box {
+      padding: 13px;
+    }
+
+    .cycle-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      padding: 3px 7px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cycle-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cycle-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Prompter Cards */
+    .prompt-card {
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-cat {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--emerald-bright);
+      margin-bottom: 3px;
+    }
+
+    .prompt-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-bright);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s var(--spring);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.92);
+    }
+
+    .prompt-preview {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      background: rgba(5, 7, 11, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+    }
+
+    /* Form Controls */
+    .input-field, .textarea-field {
+      width: 100%;
+      background: rgba(5, 7, 11, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus, .textarea-field:focus {
+      border-color: var(--emerald);
+    }
+
+    .textarea-field {
+      min-height: 82px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    /* Glow-Up Timeline */
+    .timeline-phase {
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .phase-pill {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .phase-pill.emerald {
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .phase-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .phase-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    /* Weight Stats */
+    .weight-hero {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .stat-box {
+      padding: 12px 8px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .stat-box strong {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* iOS Floating Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 500px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(10, 14, 23, 0.86);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 17px;
+      cursor: pointer;
+      transition: all 0.25s var(--spring);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .nav-item.active {
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.15);
+    }
+
+    .nav-item.active svg {
+      transform: translateY(-1px) scale(1.08);
+    }
+
+    /* iOS Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 74px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px) scale(0.92);
+      z-index: 100;
+      background: rgba(11, 20, 18, 0.94);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: var(--emerald-bright);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <div id="toast" class="toast">Скопировано ✓</div>
+
+  <div class="app-shell">
+    <!-- Sticky MSK Header -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-row">
+          <span class="live-dot"></span>
+          <span class="brand-title">ASCEND OS</span>
+        </div>
+        <div id="mskDateLabel" class="msk-date">Загрузка даты МСК...</div>
+      </div>
+      <div class="clock-block">
+        <div class="msk-time"><span id="mskClock" style="background:none;color:inherit;padding:0;margin:0;font-size:inherit;">00:00:00</span><span>МСК</span></div>
+        <div id="mskCountdown" class="reset-timer">Сброс через 00:00:00</div>
+      </div>
+    </header>
+
+    <!-- TAB 1: СЕГОДНЯ -->
+    <main id="tab-today" class="tab-view active">
+      <section class="glass hero-card">
+        <div class="hero-top">
+          <div>
+            <div id="heroDayPill" class="day-pill">ДЕНЬ 01 / 120</div>
+            <h1 id="heroTitle" class="hero-heading">Сушка и дисциплина</h1>
+            <p id="heroSub" class="hero-sub">Цель: 1615 ккал • 15 км ходьбы • 2.8 л воды</p>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 82 82">
+              <defs>
+                <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10B981" />
+                  <stop offset="100%" stop-color="#06B6D4" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="41" cy="41" r="36"></circle>
+              <circle id="dailyRing" class="ring-progress" cx="41" cy="41" r="36"></circle>
+            </svg>
+            <div class="ring-label">
+              <span id="dailyPctText" class="ring-pct">0%</span>
+              <span class="ring-txt">ДЕНЬ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-date-bar">
+          <div class="start-date-info">
+            Старт: <strong id="startDateDisplay">—</strong> • Финиш: <strong id="endDateDisplay">—</strong>
+          </div>
+          <label class="date-picker-btn">
+            <span>📅 Выбрать старт</span>
+            <input type="date" id="startDateInput" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Water Tracker -->
+      <section class="glass tracker-card">
+        <div class="tracker-head">
+          <div class="tracker-title-group">
+            <div class="icon-box cyan">💧</div>
+            <div>
+              <div class="tracker-name">Вода (стаканы по 350 мл)</div>
+              <div class="tracker-meta">Основной объём до 19:00 МСК против отёков</div>
+            </div>
+          </div>
+          <div id="waterValueText" class="tracker-val cyan">0 / 8 (0 мл)</div>
+        </div>
+        <div id="glassesContainer" class="glasses-row"></div>
+        <div class="btn-row">
+          <button class="pill-btn cyan" onclick="changeWater(1)">+1 стакан (350 мл)</button>
+          <button class="pill-btn ghost" onclick="changeWater(-1)">−1</button>
+        </div>
+      </section>
+
+      <!-- Walking Tracker -->
+      <section class="glass tracker-card">
+        <div class="tracker-head">
+          <div class="tracker-title-group">
+            <div class="icon-box">👟</div>
+            <div>
+              <div class="tracker-name">Ходьба на жиросжигание</div>
+              <div id="walkSubStats" class="tracker-meta">~0 шагов • ~0 ккал сожжено</div>
+            </div>
+          </div>
+          <div id="walkValueText" class="tracker-val">0.0 / 15 км</div>
+        </div>
+        <div class="bar-track">
+          <div id="walkBarFill" class="bar-fill" style="width: 0%;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="pill-btn primary" onclick="addWalk(1)">+1 км</button>
+          <button class="pill-btn primary" onclick="addWalk(3)">+3 км</button>
+          <button class="pill-btn primary" onclick="addWalk(5)">+5 км</button>
+          <button class="pill-btn ghost" onclick="addWalk(-1)">−1</button>
+        </div>
+      </section>
+
+      <!-- Daily Meals Checklist -->
+      <section class="glass tracker-card">
+        <div class="tracker-head">
+          <div class="tracker-title-group">
+            <div class="icon-box amber">🥩</div>
+            <div>
+              <div class="tracker-name">Рацион дня (~1615 ккал)</div>
+              <div class="tracker-meta">131 г белка • Ужин без углеводов за 3–4 ч до сна</div>
+            </div>
+          </div>
+          <div id="mealsCountText" class="tracker-val">0 / 4</div>
+        </div>
+        <div id="mealsChecklist" class="check-list"></div>
+      </section>
+
+      <!-- Training & Face/Hair Routine -->
+      <section class="glass tracker-card">
+        <div class="tracker-head">
+          <div class="tracker-title-group">
+            <div class="icon-box">⚡</div>
+            <div>
+              <div class="tracker-name">Тренинг и уход (База)</div>
+              <div id="weekdayWorkoutHint" class="tracker-meta">Ежедневные протоколы</div>
+            </div>
+          </div>
+          <div id="routineCountText" class="tracker-val">0 / 5</div>
+        </div>
+        <div id="routineChecklist" class="check-list"></div>
+      </section>
+
+      <!-- 120-Day Motivational Cube Calendar -->
+      <div class="section-header">
+        <span class="section-title">Календарь трансформации</span>
+        <span id="daysLeftBadge" class="section-badge">120 дней до 70 кг</span>
+      </div>
+      <section class="glass cubes-card">
+        <div class="cubes-legend">
+          <span>120 кубиков = 4 месяца</span>
+          <div class="legend-items">
+            <span class="legend-dot"><i style="background:#10B981;"></i>80%+</span>
+            <span class="legend-dot"><i style="background:rgba(16,185,129,0.35);"></i>Часть</span>
+            <span class="legend-dot"><i style="border:1px solid #06B6D4;"></i>Сегодня</span>
+          </div>
+        </div>
+        <div id="cubesGrid" class="cubes-grid"></div>
+        <div id="cubeInspector" class="cube-inspector">
+          <span>Нажми на любой кубик, чтобы увидеть дату и прогресс</span>
+          <strong>120 дн.</strong>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: РАЦИОН -->
+    <main id="tab-diet" class="tab-view">
+      <div class="segmented">
+        <button id="segMenuBtn" class="seg-btn active" onclick="switchDietSub('menu')">Меню дня (1615 ккал)</button>
+        <button id="segShopBtn" class="seg-btn" onclick="switchDietSub('shop')">Закупка и готовка</button>
+      </div>
+
+      <!-- Subview: Daily Menu -->
+      <div id="dietSubMenu">
+        <article class="glass meal-card">
+          <div class="meal-media">
+            <img
+              src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=80"
+              alt="Геркулес и варёные яйца"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="meal-fallback">🥣🥚<span>ЗАВТРАК • МЕДЛЕННЫЕ УГЛЕВОДЫ</span></div>
+            <div class="meal-overlay">
+              <div>
+                <div class="meal-tag">Приём 1 • Энергия на ходьбу</div>
+                <div class="meal-name">Завтрак</div>
+              </div>
+              <div class="meal-macros-pill">~385 ккал</div>
+            </div>
+          </div>
+          <div class="meal-body">
+            <ul class="ingredient-list">
+              <li><span>Геркулес долгий (сухой вес, запарить кипятком)</span><span class="ing-weight">65 г</span></li>
+              <li><span>Яйца куриные вкрутую (С1/С2)</span><span class="ing-weight">2 шт. (~110 г)</span></li>
+              <li><span>Чёрный чай или кофе без сахара</span><span class="ing-weight">0 ккал</span></li>
+            </ul>
+            <div class="macro-strip">
+              <div><span>Ккал</span><strong>385</strong></div>
+              <div><span>Белки</span><strong>20.5 г</strong></div>
+              <div><span>Жиры</span><strong>15.0 г</strong></div>
+              <div><span>Углеводы</span><strong>41.0 г</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass meal-card">
+          <div class="meal-media">
+            <img
+              src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80"
+              alt="Гречка, куриная печень и овощи"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="meal-fallback">🍲🥗<span>ОБЕД • МАКСИМУМ БЕЛКА И ЖЕЛЕЗА</span></div>
+            <div class="meal-overlay">
+              <div>
+                <div class="meal-tag">Приём 2 • Основной заряд</div>
+                <div class="meal-name">Обед</div>
+              </div>
+              <div class="meal-macros-pill">~700 ккал</div>
+            </div>
+          </div>
+          <div class="meal-body">
+            <ul class="ingredient-list">
+              <li><span>Куриная печень (вес в сыром виде)</span><span class="ing-weight">200 г</span></li>
+              <li><span>Гречка (вес в сухом виде до варки)</span><span class="ing-weight">100 г</span></li>
+              <li><span>Капуста белокочанная + тёртая морковь</span><span class="ing-weight">125 г + 50 г</span></li>
+              <li><span>Масло подсолнечное (в салат/готовку)</span><span class="ing-weight">5 г (1 ч. л.)</span></li>
+            </ul>
+            <div class="macro-strip">
+              <div><span>Ккал</span><strong>700</strong></div>
+              <div><span>Белки</span><strong>55.4 г</strong></div>
+              <div><span>Жиры</span><strong>20.5 г</strong></div>
+              <div><span>Углеводы</span><strong>72.5 г</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass meal-card">
+          <div class="meal-media">
+            <img
+              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80"
+              alt="Белковый ужин с салатом из капусты"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="meal-fallback">🍗🥬<span>УЖИН • БЕЗ УГЛЕВОДОВ ПРОТИВ ОТЁКОВ</span></div>
+            <div class="meal-overlay">
+              <div>
+                <div class="meal-tag">Приём 3 • За 3–4 часа до сна</div>
+                <div class="meal-name">Ужин (Сухое лицо утром)</div>
+              </div>
+              <div class="meal-macros-pill">~530 ккал</div>
+            </div>
+          </div>
+          <div class="meal-body">
+            <ul class="ingredient-list">
+              <li><span>Куриная печень (вес в сыром виде)</span><span class="ing-weight">200 г</span></li>
+              <li><span>Яйца куриные вкрутую</span><span class="ing-weight">2 шт. (~110 г)</span></li>
+              <li><span>Капуста белокочанная + морковь</span><span class="ing-weight">125 г + 50 г</span></li>
+              <li><span>Масло подсолнечное + соль 50/50 (K/Na)</span><span class="ing-weight">5 г (1 ч. л.)</span></li>
+            </ul>
+            <div class="macro-strip">
+              <div><span>Ккал</span><strong>530</strong></div>
+              <div><span>Белки</span><strong>55.4 г</strong></div>
+              <div><span>Жиры</span><strong>28.2 г</strong></div>
+              <div><span>Углеводы</span><strong>12.5 г</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <section class="glass tracker-card">
+          <div class="tracker-name" style="margin-bottom:8px;">Сводка суточного рациона (сухой/сырой вес)</div>
+          <div class="macro-strip">
+            <div><span>Итого Ккал</span><strong style="color:var(--emerald-bright);">~1615</strong></div>
+            <div><span>Белки</span><strong>~131 г</strong></div>
+            <div><span>Жиры</span><strong>~64 г</strong></div>
+            <div><span>Углеводы</span><strong>~126 г</strong></div>
+          </div>
+          <p class="tracker-meta" style="margin-top:10px;line-height:1.45;">
+            Перекус не требуется: если накрывает голод вечером, пей горячий чёрный чай, пустой бульон со специями или добавь 100 г свежей капусты (~28 ккал). После 3–4 недель чередуй печень с куриными желудками или тушкой курицы.
+          </p>
+        </section>
+      </div>
+
+      <!-- Subview: Weekly Shopping & Batch Cooking -->
+      <div id="dietSubShop" style="display:none;">
+        <div class="section-header" style="margin-top:4px;">
+          <span class="section-title">Цикл готовки (раз в 3.5 дня)</span>
+          <span class="section-badge">Вс + Ср</span>
+        </div>
+
+        <div class="cycle-grid">
+          <div class="glass-sm cycle-box">
+            <span class="cycle-badge">1 раз в неделю (Вс)</span>
+            <div class="cycle-title">Яйца 28 шт.</div>
+            <div class="cycle-desc">Свари сразу все 28 яиц вкрутую за 10 мин. В скорлупе в холодильнике лежат ровно 7 дней.</div>
+          </div>
+          <div class="glass-sm cycle-box">
+            <span class="cycle-badge">Вс + Ср (пополам)</span>
+            <div class="cycle-title">Печень + Гречка</div>
+            <div class="cycle-desc">Готовь 1.4 кг печени и 350 г гречки на 3.5 дня. Вторую половину печени держи в морозилке до среды.</div>
+          </div>
+          <div class="glass-sm cycle-box">
+            <span class="cycle-badge">Каждое утро (5 мин)</span>
+            <div class="cycle-title">Геркулес 65 г</div>
+            <div class="cycle-desc">Не вари заранее. Утром залей кипятком на 5–7 минут под крышку — свежая каша без лишней посуды.</div>
+          </div>
+          <div class="glass-sm cycle-box">
+            <span class="cycle-badge">Раз в 2–3 дня</span>
+            <div class="cycle-title">Капуста + Морковь</div>
+            <div class="cycle-desc">Целый кочан хранится 2+ недели. Нашинкуй сразу контейнер на 2–3 дня вперёд.</div>
+          </div>
+        </div>
+
+        <section class="glass tracker-card">
+          <div class="tracker-head">
+            <div class="tracker-title-group">
+              <div class="icon-box">🛒</div>
+              <div>
+                <div class="tracker-name">Корзина на 7 дней</div>
+                <div class="tracker-meta">Отмечай прямо в магазине</div>
+              </div>
+            </div>
+            <button class="pill-btn ghost" style="padding:6px 10px;font-size:11px;" onclick="resetGrocery()">Сбросить</button>
+          </div>
+          <div id="groceryList" class="check-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 3: ПРОМПТЕР -->
+    <main id="tab-prompter" class="tab-view">
+      <div class="section-header" style="margin-top:4px;">
+        <span class="section-title">Промптер (Тренинг и Кухня)</span>
+        <span class="section-badge">1 клик</span>
+      </div>
+
+      <div id="promptsContainer"></div>
+
+      <section class="glass tracker-card" style="margin-top:14px;">
+        <div class="tracker-name" style="margin-bottom:4px;">Добавить свой промпт</div>
+        <div class="tracker-meta" style="margin-bottom:10px;">Сохранится в памяти браузера</div>
+        <input id="customPromptTitle" class="input-field" placeholder="Название (например: Варианты специй для печени)" />
+        <textarea id="customPromptBody" class="textarea-field" placeholder="Вставь текст промпта..."></textarea>
+        <button class="pill-btn primary" style="width:100%;margin-top:10px;" onclick="addCustomPrompt()">+ Сохранить промпт</button>
+      </section>
+    </main>
+
+    <!-- TAB 4: АПГРЕЙД 2+ МЕС -->
+    <main id="tab-upgrade" class="tab-view">
+      <div class="section-header" style="margin-top:4px;">
+        <span class="section-title">Дорожная карта внешности</span>
+        <span id="upgradeProgressBadge" class="section-badge">0 / 12</span>
+      </div>
+
+      <div id="upgradeContainer"></div>
+    </main>
+
+    <!-- TAB 5: СТАТЫ -->
+    <main id="tab-stats" class="tab-view">
+      <div class="section-header" style="margin-top:4px;">
+        <span class="section-title">Трекер веса (97.4 → 70.0 кг)</span>
+        <span id="weightLostBadge" class="section-badge">−0.0 кг</span>
+      </div>
+
+      <div class="weight-hero">
+        <div class="glass-sm stat-box">
+          <span>Старт</span>
+          <strong id="statStartWeight">97.4 кг</strong>
+        </div>
+        <div class="glass-sm stat-box">
+          <span>Сейчас</span>
+          <strong id="statCurrentWeight" style="color:var(--emerald-bright);">97.4 кг</strong>
+        </div>
+        <div class="glass-sm stat-box">
+          <span>До цели 70</span>
+          <strong id="statToGoWeight" style="color:var(--cyan);">27.4 кг</strong>
+        </div>
+      </div>
+
+      <section class="glass tracker-card">
+        <div class="bar-track" style="height:10px;">
+          <div id="weightProgressBar" class="bar-fill" style="width:0%;"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <input id="weightInput" type="number" step="0.1" class="input-field" placeholder="Утренний вес натощак (кг)" />
+          <button class="pill-btn primary" style="flex:0 0 auto;padding:0 16px;" onclick="logWeight()">Записать</button>
+        </div>
+        <div id="weightHistoryList" style="margin-top:12px;display:flex;flex-direction:column;gap:6px;"></div>
+      </section>
+
+      <div class="section-header">
+        <span class="section-title">Настройки протокола</span>
+      </div>
+
+      <section class="glass tracker-card">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <div class="tracker-meta" style="margin-bottom:5px;">Дата старта 120-дневного цикла</div>
+            <input type="date" id="settingsStartDate" class="input-field" onchange="updateStartDate(this.value)" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <div class="tracker-meta" style="margin-bottom:5px;">Стаканов воды (350 мл)</div>
+              <input type="number" id="settingsWaterTarget" min="4" max="15" class="input-field" onchange="updateTargets()" />
+            </div>
+            <div>
+              <div class="tracker-meta" style="margin-bottom:5px;">Цель ходьбы (км/день)</div>
+              <input type="number" id="settingsWalkTarget" min="5" max="30" class="input-field" onchange="updateTargets()" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <span class="section-title">Синхронизация (Телефон ↔ ПК)</span>
+      </div>
+
+      <section class="glass tracker-card">
+        <p class="tracker-meta" style="margin-bottom:10px;line-height:1.4;">
+          Скопируй код прогресса, чтобы перенести его с телефона на ПК или сохранить резервную копию.
+        </p>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="pill-btn cyan" onclick="exportProgress()">📤 Экспортировать код</button>
+          <button class="pill-btn primary" onclick="importProgress()">📥 Импортировать код</button>
+        </div>
+        <textarea id="syncBox" class="textarea-field" placeholder="Поле для кода синхронизации..."></textarea>
+      </section>
+    </main>
+  </div>
+
+  <!-- iOS Floating Tab Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="today" onclick="switchTab('today', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+      <span>Сегодня</span>
+    </button>
+    <button class="nav-item" data-tab="diet" onclick="switchTab('diet', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Рацион</span>
+    </button>
+    <button class="nav-item" data-tab="prompter" onclick="switchTab('prompter', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>Промптер</span>
+    </button>
+    <button class="nav-item" data-tab="upgrade" onclick="switchTab('upgrade', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Апгрейд</span>
+    </button>
+    <button class="nav-item" data-tab="stats" onclick="switchTab('stats', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Статы</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'ascend_os_v1';
+
+    // Get exact YYYY-MM-DD in Moscow Time (UTC+3)
+    function getMSKDateString(dateObj = new Date()) {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Moscow',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(dateObj);
+    }
+
+    function addDaysToDateStr(dateStr, days) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      dt.setUTCDate(dt.getUTCDate() + days);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function diffDays(startStr, endStr) {
+      const [y1, m1, d1] = startStr.split('-').map(Number);
+      const [y2, m2, d2] = endStr.split('-').map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.floor((t2 - t1) / 86400000);
+    }
+
+    function formatRuDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return new Intl.DateTimeFormat('ru-RU', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC'
+      }).format(dt);
+    }
+
+    const DEFAULT_PROMPTS = [
+      {
+        id: 'p1',
+        cat: 'Тренинг • Дом без инвентаря',
+        title: 'Силовая Пн/Ср/Пт: дельты, шея и пресс',
+        text: 'Составь домашнюю силовую тренировку без тренажёров на 40 минут (для выполнения Пн, Ср, Пт) на жёстком дефиците 1600 ккал. Главные акценты: средние и задние пучки дельт (ширина плеч для V-силуэта), безопасная гипертрофия шеи (сгибания/разгибания с полотенцем/отягощением), верх груди и пресс (скручивания + вакуум). Укажи подходы, повторения, отдых и технику без травм.'
+      },
+      {
+        id: 'p2',
+        cat: 'Кухня • Наш рацион',
+        title: '5 способов приготовить 400 г печени без горечи',
+        text: 'У меня в рационе ровно 400 г куриной печени, 100 г сухой гречки, 250 г капусты, 100 г моркови и 10 г подсолнечного масла в день. Дай 5 разных простых рецептов приготовления куриной печени без лишнего масла, муки и сахара, чтобы убрать горечь, сохранить сочность и готовить сразу партией на 3 дня.'
+      },
+      {
+        id: 'p3',
+        cat: 'Кухня • Вкус на 0 ккал',
+        title: 'Ротация специй для гречки, овсянки и яиц',
+        text: 'Я ем одно и то же каждый день: геркулес 65 г, гречка 100 г, 4 яйца, куриная печень 400 г, капуста с морковью. Подбери 4 разных набора дешёвых специй и соусов с минимальной калорийностью (без сахара и задержки воды), чтобы каждый приём пищи ощущался как новое блюдо.'
+      },
+      {
+        id: 'p4',
+        cat: 'Сушка • Анти-плато',
+        title: 'Протокол углеводного рефида при остановке веса',
+        text: 'Я вешу [ВПИШИ ТЕКУЩИЙ ВЕС] кг при росте 175 см, иду на 1600 ккал и 15 км ходьбы в день. Вес стоит 10 дней. Распиши безопасный 2-дневный углеводный рефид на моих базовых продуктах (гречка, геркулес, картофель, яйца, печень), чтобы разогнать лептин и слить кортизольную воду без отката по жиру.'
+      },
+      {
+        id: 'p5',
+        cat: 'Сушка • Коррекция на 85 кг',
+        title: 'Пересчёт граммовок при достижении 85 кг',
+        text: 'Мой вес снизился до 85 кг (рост 175 см, 15 км ходьбы в день). Пересчитай мой базовый рацион (куриная печень, яйца, гречка, геркулес, капуста, морковь, масло) с 1615 ккал на ~1480–1500 ккал так, чтобы сохранить не менее 130 г белка и не потерять мышцы плеч и шеи.'
+      }
+    ];
+
+    const GROCERY_ITEMS = [
+      { id: 'g1', label: 'Куриная печень — 2.8 кг', sub: '3 упаковки по ~900–950 г (по 400 г/день)' },
+      { id: 'g2', label: 'Яйца куриные С1/С2 — 3 десятка', sub: '28 шт. на неделю (4 шт./день) + 2 запас' },
+      { id: 'g3', label: 'Гречка — 1 пачка (800–900 г)', sub: 'По 100 г сухой крупы в день (700 г/нед)' },
+      { id: 'g4', label: 'Геркулес долгий — 1 пачка (700–800 г)', sub: 'По 65 г сухого в день (455 г/нед)' },
+      { id: 'g5', label: 'Капуста белокочанная — 1 кочан (~2 кг)', sub: 'По 250 г в день на обед и ужин' },
+      { id: 'g6', label: 'Морковь — 700–800 г (4–5 шт.)', sub: 'По 100 г в день в салат' },
+      { id: 'g7', label: 'Масло подсолнечное — 1 бутылка', sub: 'Расход 10 г (2 ч. л.) в день' },
+      { id: 'g8', label: 'Соль с калием 50/50 (Na/K)', sub: '1 пачка на 2 месяца против отёков' }
+    ];
+
+    const UPGRADE_PHASES = [
+      {
+        id: 'ph1',
+        badge: 'Сейчас — Месяц 2',
+        emerald: true,
+        title: 'Фаза 1: Слив отёков, кожа, губы и рост бровей',
+        desc: 'Пока уходят первые 10–14 кг, убираем воспаления, выравниваем тон кожи и запускаем фолликулы бровей и ресниц.',
+        tasks: [
+          { id: 'u1', label: 'Миноксидил 5% на брови (1–2 раза в день)', sub: 'Наносить точечно ватной палочкой, не заходя на веки' },
+          { id: 'u2', label: 'Пептидный лосьон для ресниц (вечером)', sub: 'Безопасный рост густоты и длины без раздражения глаз' },
+          { id: 'u3', label: 'База от акне: мягкий гель + азелаиновая кислота 15–20%', sub: 'Убирает высыпания и красные пятна постакне + утром SPF' },
+          { id: 'u4', label: 'Полное увлажнение губ (ланолин на ночь)', sub: 'Плотный слой чистого ланолина (Purelan) перед сном' }
+        ]
+      },
+      {
+        id: 'ph2',
+        badge: 'Месяц 2 — Месяц 3',
+        emerald: false,
+        title: 'Фаза 2: Чистка пор, форма бровей и длина волос',
+        desc: 'Жировая прослойка на лице спала, проявились скулы и челюсть — оформляем геометрию лица.',
+        tasks: [
+          { id: 'u5', label: 'Комбинированная / атравматическая чистка пор', sub: 'Очистить поры без травмирования и выдавливания руками' },
+          { id: 'u6', label: 'Коррекция формы бровей (прямая низкая линия)', sub: 'Убрать пинцетом/триммером переносицу и одиночные волоски снизу, не брить станком' },
+          { id: 'u7', label: 'Отрастить верх волос до 8–12 см', sub: 'Раз в 4 недели убирать только виски и затылок (тейпер фейд)' }
+        ]
+      },
+      {
+        id: 'ph3',
+        badge: 'Месяц 3 — Месяц 4',
+        emerald: false,
+        title: 'Фаза 3: Стрижка, текстура и колоринг',
+        desc: 'Повышаем контрастность внешности и задаём правильный объём сверху.',
+        tasks: [
+          { id: 'u8', label: 'Стрижка (сайд-квифф / текстурный кроп) + укладка', sub: 'Спрей с морской солью + матовая глина или лёгкая текстурная биозавивка' },
+          { id: 'u9', label: 'Колоринг волос на 1–2 тона темнее (холодный русый/каштан)', sub: 'Без рыжины — усиливает контраст с глазами и кожей' },
+          { id: 'u10', label: 'Окрашивание бровей и ресниц краской (графит/коричневый)', sub: 'Делает взгляд собранным и чётким даже без укладки' }
+        ]
+      },
+      {
+        id: 'ph4',
+        badge: 'Месяц 4 • Финиш 70 кг',
+        emerald: true,
+        title: 'Фаза 4: StyleMaxxing и вытягивающий силуэт',
+        desc: 'Закрепляем сухую форму 70 кг, рельефный пресс, шею и плечи правильной посадкой одежды.',
+        tasks: [
+          { id: 'u11', label: 'Обувь / вкладыши для роста (+4…7 см без поломки шага)', sub: 'Высокая обувь + вкладыши 3–4 см либо обувь со скрытой платформой' },
+          { id: 'u12', label: 'Гардероб вытягивающий силуэт + парфюм', sub: 'Монохром, укороченный верх + прямые брюки, дневной древесно-минеральный и вечерний парфюм' }
+        ]
+      }
+    ];
+
+    function createInitialState() {
+      const today = getMSKDateString();
+      return {
+        startDate: today,
+        lastActiveDate: today,
+        waterTarget: 8,
+        walkTarget: 15,
+        today: {
+          water: 0,
+          walkKm: 0,
+          meals: { breakfast: false, lunch: false, dinner: false, salt: false },
+          routines: { workout: false, minox: false, lashes: false, skincare: false, lips: false }
+        },
+        history: {},
+        groceryChecked: {},
+        upgradeChecked: {},
+        customPrompts: [],
+        weights: [
+          { date: today, weight: 97.4 }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          today: {
+            ...base.today,
+            ...(parsed.today || {}),
+            meals: { ...base.today.meals, ...(parsed.today?.meals || {}) },
+            routines: { ...base.today.routines, ...(parsed.today?.routines || {}) }
+          }
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function computeDayScore(dayObj, waterTarget, walkTarget) {
+      const waterScore = Math.min(1, (dayObj.water || 0) / Math.max(1, waterTarget));
+      const walkScore = Math.min(1, (dayObj.walkKm || 0) / Math.max(1, walkTarget));
+      const mealVals = Object.values(dayObj.meals || {});
+      const mealScore = mealVals.length ? mealVals.filter(Boolean).length / mealVals.length : 0;
+      const routVals = Object.values(dayObj.routines || {});
+      const routScore = routVals.length ? routVals.filter(Boolean).length / routVals.length : 0;
+      return Math.round(((waterScore + walkScore + mealScore + routScore) / 4) * 100);
+    }
+
+    // Check MSK rollover at 00:00
+    function checkMSKDateRollover() {
+      const currentMSK = getMSKDateString();
+      if (state.lastActiveDate && state.lastActiveDate !== currentMSK) {
+        const prevScore = computeDayScore(state.today, state.waterTarget, state.walkTarget);
+        state.history[state.lastActiveDate] = prevScore;
+        state.today = {
+          water: 0,
+          walkKm: 0,
+          meals: { breakfast: false, lunch: false, dinner: false, salt: false },
+          routines: { workout: false, minox: false, lashes: false, skincare: false, lips: false }
+        };
+        state.lastActiveDate = currentMSK;
+        saveState();
+        renderAll();
+      }
+    }
+
+    // Live MSK Clock
+    function updateClock() {
+      checkMSKDateRollover();
+      const now = new Date();
+      const mskFormatter = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const timeStr = mskFormatter.format(now);
+      document.getElementById('mskClock').textContent = timeStr;
+      document.getElementById('mskDateLabel').textContent = dateFormatter.format(now);
+
+      const [hh, mm, ss] = timeStr.split(':').map(Number);
+      const elapsedSec = hh * 3600 + mm * 60 + ss;
+      const remSec = Math.max(0, 86400 - elapsedSec);
+      const rh = String(Math.floor(remSec / 3600)).padStart(2, '0');
+      const rm = String(Math.floor((remSec % 3600) / 60)).padStart(2, '0');
+      const rs = String(remSec % 60).padStart(2, '0');
+      document.getElementById('mskCountdown').textContent = `Сброс через ${rh}:${rm}:${rs}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDietSub(sub) {
+      document.getElementById('segMenuBtn').classList.toggle('active', sub === 'menu');
+      document.getElementById('segShopBtn').classList.toggle('active', sub === 'shop');
+      document.getElementById('dietSubMenu').style.display = sub === 'menu' ? 'block' : 'none';
+      document.getElementById('dietSubShop').style.display = sub === 'shop' ? 'block' : 'none';
+    }
+
+    // Actions
+    function changeWater(delta) {
+      state.today.water = Math.max(0, Math.min(20, (state.today.water || 0) + delta));
+      saveState();
+      renderToday();
+    }
+
+    function setWaterExact(val) {
+      state.today.water = val;
+      saveState();
+      renderToday();
+    }
+
+    function addWalk(delta) {
+      state.today.walkKm = Math.max(0, Math.round(((state.today.walkKm || 0) + delta) * 10) / 10);
+      saveState();
+      renderToday();
+    }
+
+    function toggleMeal(key) {
+      state.today.meals[key] = !state.today.meals[key];
+      saveState();
+      renderToday();
+    }
+
+    function toggleRoutine(key) {
+      state.today.routines[key] = !state.today.routines[key];
+      saveState();
+      renderToday();
+    }
+
+    function updateStartDate(newDate) {
+      if (!newDate) return;
+      state.startDate = newDate;
+      saveState();
+      renderAll();
+      showToast('Дата старта обновлена ✓');
+    }
+
+    function updateTargets() {
+      const w = parseInt(document.getElementById('settingsWaterTarget').value, 10);
+      const km = parseInt(document.getElementById('settingsWalkTarget').value, 10);
+      if (w >= 4 && w <= 15) state.waterTarget = w;
+      if (km >= 5 && km <= 30) state.walkTarget = km;
+      saveState();
+      renderAll();
+      showToast('Нормы сохранены ✓');
+    }
+
+    // Render Today
+    function renderToday() {
+      const todayStr = getMSKDateString();
+      const score = computeDayScore(state.today, state.waterTarget, state.walkTarget);
+      state.history[todayStr] = score;
+      saveState();
+
+      // Ring
+      const circumference = 226.2;
+      const offset = circumference - (score / 100) * circumference;
+      document.getElementById('dailyRing').style.strokeDashoffset = offset;
+      document.getElementById('dailyPctText').textContent = score + '%';
+
+      // Day calculation
+      const elapsed = diffDays(state.startDate, todayStr);
+      const endDateStr = addDaysToDateStr(state.startDate, 119);
+      document.getElementById('startDateDisplay').textContent = formatRuDate(state.startDate);
+      document.getElementById('endDateDisplay').textContent = formatRuDate(endDateStr);
+      document.getElementById('startDateInput').value = state.startDate;
+      document.getElementById('settingsStartDate').value = state.startDate;
+
+      if (elapsed < 0) {
+        const until = Math.abs(elapsed);
+        document.getElementById('heroDayPill').textContent = `СТАРТ ЧЕРЕЗ ${until} ДН.`;
+        document.getElementById('heroTitle').textContent = 'Подготовка к запуску';
+        document.getElementById('daysLeftBadge').textContent = '120 дней впереди';
+      } else if (elapsed < 120) {
+        const currentDay = elapsed + 1;
+        const left = 120 - elapsed;
+        document.getElementById('heroDayPill').textContent = `ДЕНЬ ${String(currentDay).padStart(2, '0')} / 120`;
+        document.getElementById('heroTitle').textContent = 'Сушка и дисциплина';
+        document.getElementById('daysLeftBadge').textContent = `Осталось ${left} дн. до 70 кг`;
+      } else {
+        document.getElementById('heroDayPill').textContent = '120 / 120 ЗАВЕРШЕНО';
+        document.getElementById('heroTitle').textContent = 'Финишный апгрейд';
+        document.getElementById('daysLeftBadge').textContent = 'Цель выполнена';
+      }
+
+      document.getElementById('heroSub').textContent =
+        `Цель: 1615 ккал • ${state.walkTarget} км ходьбы • ${(state.waterTarget * 0.35).toFixed(1)} л воды`;
+
+      // Water
+      const wCount = state.today.water || 0;
+      const wTarget = state.waterTarget;
+      const ml = wCount * 350;
+      document.getElementById('waterValueText').textContent = `${wCount} / ${wTarget} (${ml} мл)`;
+      const glassesEl = document.getElementById('glassesContainer');
+      glassesEl.style.gridTemplateColumns = `repeat(${Math.min(10, wTarget)}, 1fr)`;
+      glassesEl.innerHTML = '';
+      for (let i = 1; i <= wTarget; i++) {
+        const cup = document.createElement('div');
+        cup.className = 'glass-cup' + (i <= wCount ? ' filled' : '');
+        cup.title = `${i * 350} мл`;
+        cup.onclick = () => setWaterExact(i === wCount ? i - 1 : i);
+        glassesEl.appendChild(cup);
+      }
+
+      // Walk
+      const km = state.today.walkKm || 0;
+      const kmTarget = state.walkTarget;
+      const steps = Math.round(km * 1350);
+      const currWeight = state.weights.length ? state.weights[state.weights.length - 1].weight : 97.4;
+      const burned = Math.round(km * currWeight * 0.65);
+      document.getElementById('walkValueText').textContent = `${km.toFixed(1)} / ${kmTarget} км`;
+      document.getElementById('walkSubStats').textContent = `~${steps.toLocaleString('ru-RU')} шагов • ~${burned} ккал сожжено`;
+      document.getElementById('walkBarFill').style.width = Math.min(100, (km / kmTarget) * 100) + '%';
+
+      // Meals checklist
+      const mealItems = [
+        { key: 'breakfast', label: 'Завтрак: геркулес 65 г + 2 яйца', sub: 'Чай/кофе без сахара', kcal: '385 ккал' },
+        { key: 'lunch', label: 'Обед: гречка 100 г + печень 200 г + салат', sub: 'Капуста 125 г, морковь 50 г, масло 5 г', kcal: '700 ккал' },
+        { key: 'dinner', label: 'Ужин: печень 200 г + 2 яйца + салат', sub: 'Без углеводов за 3–4 ч до сна', kcal: '530 ккал' },
+        { key: 'salt', label: 'Соль 50/50 (K/Na) + 0 г сахара', sub: 'Контроль отёчности лица', kcal: 'Баланс' }
+      ];
+      const mDone = mealItems.filter(m => state.today.meals[m.key]).length;
+      document.getElementById('mealsCountText').textContent = `${mDone} / ${mealItems.length}`;
+      document.getElementById('mealsChecklist').innerHTML = mealItems.map(m => `
+        <div class="check-item ${state.today.meals[m.key] ? 'done' : ''}" onclick="toggleMeal('${m.key}')">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <div class="check-label">${m.label}</div>
+            <div class="check-sub">${m.sub}</div>
+          </div>
+          <div class="check-kcal">${m.kcal}</div>
+        </div>
+      `).join('');
+
+      // Weekday check for Mon/Wed/Fri workout
+      const mskWeekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Moscow', weekday: 'short' }).format(new Date());
+      const isWorkoutDay = ['Mon', 'Wed', 'Fri'].includes(mskWeekday);
+      document.getElementById('weekdayWorkoutHint').textContent = isWorkoutDay
+        ? 'Сегодня день силовой (Пн / Ср / Пт)'
+        : 'Сегодня восстановление + 15 км ходьбы';
+
+      const routineItems = [
+        {
+          key: 'workout',
+          label: isWorkoutDay ? 'Силовая: плечи, шея, отжимания, пресс' : 'Вакуум живота + растяжка шеи (10 мин)',
+          sub: isWorkoutDay ? 'Акцент на средние/задние дельты и шею' : 'Поддержание тонуса в день отдыха'
+        },
+        { key: 'minox', label: 'Миноксидил 5% на брови', sub: 'Точечно ватной палочкой (утро/вечер)' },
+        { key: 'lashes', label: 'Пептидный лосьон для ресниц', sub: 'Тонкой линией по росту ресниц' },
+        { key: 'skincare', label: 'Умывание + уход от акне/красноты', sub: 'Мягкий гель + азелаиновая кислота + крем' },
+        { key: 'lips', label: 'Увлажнение губ (ланолин / бальзам)', sub: 'Плотный слой перед сном' }
+      ];
+      const rDone = routineItems.filter(r => state.today.routines[r.key]).length;
+      document.getElementById('routineCountText').textContent = `${rDone} / ${routineItems.length}`;
+      document.getElementById('routineChecklist').innerHTML = routineItems.map(r => `
+        <div class="check-item ${state.today.routines[r.key] ? 'done' : ''}" onclick="toggleRoutine('${r.key}')">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <div class="check-label">${r.label}</div>
+            <div class="check-sub">${r.sub}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // 120 Cubes Grid
+      const gridEl = document.getElementById('cubesGrid');
+      let cubesHTML = '';
+      for (let i = 0; i < 120; i++) {
+        const cubeDate = addDaysToDateStr(state.startDate, i);
+        const dayNum = i + 1;
+        const pct = state.history[cubeDate];
+        let cls = 'cube';
+        if (cubeDate === todayStr) cls += ' today';
+
+        if (pct !== undefined) {
+          if (pct >= 80) cls += ' full';
+          else if (pct > 0) cls += ' partial';
+          else if (cubeDate < todayStr) cls += ' missed';
+        } else if (cubeDate < todayStr) {
+          cls += ' missed';
+        }
+
+        const displayPct = pct !== undefined ? `${pct}%` : (cubeDate > todayStr ? 'Впереди' : '0%');
+        cubesHTML += `<div class="${cls}" onclick="inspectCube(${dayNum}, '${cubeDate}', '${displayPct}')"></div>`;
+      }
+      gridEl.innerHTML = cubesHTML;
+    }
+
+    function inspectCube(dayNum, dateStr, pctStr) {
+      document.getElementById('cubeInspector').innerHTML = `
+        <span>День <strong>#${dayNum}</strong> • ${formatRuDate(dateStr)}</span>
+        <strong style="color:var(--emerald-bright);">${pctStr}</strong>
+      `;
+    }
+
+    // Grocery List
+    function toggleGrocery(id) {
+      state.groceryChecked[id] = !state.groceryChecked[id];
+      saveState();
+      renderGrocery();
+    }
+
+    function resetGrocery() {
+      state.groceryChecked = {};
+      saveState();
+      renderGrocery();
+      showToast('Список закупки сброшен');
+    }
+
+    function renderGrocery() {
+      document.getElementById('groceryList').innerHTML = GROCERY_ITEMS.map(item => `
+        <div class="check-item ${state.groceryChecked[item.id] ? 'done' : ''}" onclick="toggleGrocery('${item.id}')">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <div class="check-label">${item.label}</div>
+            <div class="check-sub">${item.sub}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Prompter
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Промпт скопирован ✓'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Промпт скопирован ✓');
+      }
+    }
+
+    function addCustomPrompt() {
+      const title = document.getElementById('customPromptTitle').value.trim();
+      const text = document.getElementById('customPromptBody').value.trim();
+      if (!title || !text) {
+        showToast('Заполни название и текст');
+        return;
+      }
+      state.customPrompts.unshift({
+        id: 'cp_' + Date.now(),
+        cat: 'Мой промпт',
+        title,
+        text
+      });
+      saveState();
+      document.getElementById('customPromptTitle').value = '';
+      document.getElementById('customPromptBody').value = '';
+      renderPrompts();
+      showToast('Промпт сохранён ✓');
+    }
+
+    function deleteCustomPrompt(id) {
+      state.customPrompts = state.customPrompts.filter(p => p.id !== id);
+      saveState();
+      renderPrompts();
+      showToast('Удалено');
+    }
+
+    function renderPrompts() {
+      const all = [...state.customPrompts, ...DEFAULT_PROMPTS];
+      document.getElementById('promptsContainer').innerHTML = all.map((p, idx) => `
+        <article class="glass prompt-card">
+          <div class="prompt-top">
+            <div>
+              <div class="prompt-cat">${p.cat}</div>
+              <div class="prompt-title">${p.title}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${p.id.startsWith('cp_') ? `<button class="pill-btn ghost" style="padding:7px 9px;font-size:11px;color:var(--danger);" onclick="deleteCustomPrompt('${p.id}')">✕</button>` : ''}
+              <button class="copy-btn" onclick="copyPromptByIndex(${idx})">📋 Копировать</button>
+            </div>
+          </div>
+          <div class="prompt-preview">${p.text}</div>
+        </article>
+      `).join('');
+    }
+
+    function copyPromptByIndex(idx) {
+      const all = [...state.customPrompts, ...DEFAULT_PROMPTS];
+      if (all[idx]) copyText(all[idx].text);
+    }
+
+    // Upgrade 2+ months
+    function toggleUpgrade(id) {
+      state.upgradeChecked[id] = !state.upgradeChecked[id];
+      saveState();
+      renderUpgrade();
+    }
+
+    function renderUpgrade() {
+      let total = 0;
+      let done = 0;
+      UPGRADE_PHASES.forEach(ph => ph.tasks.forEach(t => {
+        total++;
+        if (state.upgradeChecked[t.id]) done++;
+      }));
+      document.getElementById('upgradeProgressBadge').textContent = `${done} / ${total}`;
+
+      document.getElementById('upgradeContainer').innerHTML = UPGRADE_PHASES.map(ph => `
+        <section class="glass timeline-phase">
+          <div class="phase-header">
+            <span class="phase-pill ${ph.emerald ? 'emerald' : ''}">${ph.badge}</span>
+          </div>
+          <div class="phase-title">${ph.title}</div>
+          <div class="phase-desc">${ph.desc}</div>
+          <div class="check-list">
+            ${ph.tasks.map(t => `
+              <div class="check-item ${state.upgradeChecked[t.id] ? 'done' : ''}" onclick="toggleUpgrade('${t.id}')">
+                <div class="check-box">✓</div>
+                <div class="check-content">
+                  <div class="check-label">${t.label}</div>
+                  <div class="check-sub">${t.sub}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    // Stats & Weight
+    function logWeight() {
+      const val = parseFloat(document.getElementById('weightInput').value);
+      if (isNaN(val) || val < 40 || val > 200) {
+        showToast('Введи корректный вес (кг)');
+        return;
+      }
+      const todayStr = getMSKDateString();
+      const existingIdx = state.weights.findIndex(w => w.date === todayStr);
+      if (existingIdx >= 0) state.weights[existingIdx].weight = val;
+      else state.weights.push({ date: todayStr, weight: val });
+      saveState();
+      document.getElementById('weightInput').value = '';
+      renderStats();
+      renderToday();
+      showToast(`Вес ${val.toFixed(1)} кг записан ✓`);
+    }
+
+    function renderStats() {
+      const startW = state.weights.length ? state.weights[0].weight : 97.4;
+      const currW = state.weights.length ? state.weights[state.weights.length - 1].weight : 97.4;
+      const goalW = 70.0;
+      const lost = Math.max(0, startW - currW);
+      const toGo = Math.max(0, currW - goalW);
+      const totalToLose = Math.max(1, startW - goalW);
+      const pct = Math.min(100, Math.max(0, (lost / totalToLose) * 100));
+
+      document.getElementById('statStartWeight').textContent = startW.toFixed(1) + ' кг';
+      document.getElementById('statCurrentWeight').textContent = currW.toFixed(1) + ' кг';
+      document.getElementById('statToGoWeight').textContent = toGo.toFixed(1) + ' кг';
+      document.getElementById('weightLostBadge').textContent = `−${lost.toFixed(1)} кг`;
+      document.getElementById('weightProgressBar').style.width = pct + '%';
+
+      document.getElementById('settingsWaterTarget').value = state.waterTarget;
+      document.getElementById('settingsWalkTarget').value = state.walkTarget;
+
+      const recent = [...state.weights].reverse().slice(0, 8);
+      document.getElementById('weightHistoryList').innerHTML = recent.map(w => `
+        <div class="cube-inspector" style="margin-top:0;">
+          <span>${formatRuDate(w.date)}</span>
+          <strong>${w.weight.toFixed(1)} кг</strong>
+        </div>
+      `).join('');
+    }
+
+    function exportProgress() {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      document.getElementById('syncBox').value = encoded;
+      copyText(encoded);
+      showToast('Код прогресса скопирован ✓');
+    }
+
+    function importProgress() {
+      const raw = document.getElementById('syncBox').value.trim();
+      if (!raw) {
+        showToast('Вставь код в поле ниже');
+        return;
+      }
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (!decoded || typeof decoded !== 'object') throw new Error('Invalid');
+        state = { ...createInitialState(), ...decoded };
+        saveState();
+        renderAll();
+        showToast('Прогресс восстановлен ✓');
+      } catch (e) {
+        showToast('Ошибка: неверный код');
+      }
+    }
+
+    function renderAll() {
+      renderToday();
+      renderGrocery();
+      renderPrompts();
+      renderUpgrade();
+      renderStats();
+    }
+
+    // Init
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderAll();
+  </script>
+</body>
+</html>
