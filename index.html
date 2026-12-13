@@ -473,10 +473,6 @@
       transition: width 0.4s var(--spring);
     }
 
-    .bar-fill.cyan {
-      background: linear-gradient(90deg, #0284C7, #22D3EE);
-    }
-
     /* Water Glasses Visual */
     .glasses-row {
       display: grid;
@@ -860,6 +856,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 13px;
       padding-bottom: 6px;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
@@ -874,6 +871,7 @@
       font-weight: 700;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .macro-strip {
@@ -1201,7 +1199,7 @@
           <div>
             <div id="heroDayPill" class="day-pill">ДЕНЬ 01 / 120</div>
             <h1 id="heroTitle" class="hero-heading">Сушка и дисциплина</h1>
-            <p id="heroSub" class="hero-sub">Цель: 1615 ккал • 15 км ходьбы • 2.8 л воды</p>
+            <p id="heroSub" class="hero-sub">Цель: 1552 ккал • 15 км ходьбы • 2.8 л воды</p>
           </div>
           <div class="ring-wrap">
             <svg viewBox="0 0 82 82">
@@ -1278,10 +1276,10 @@
       <section class="glass tracker-card">
         <div class="tracker-head">
           <div class="tracker-title-group">
-            <div class="icon-box amber">🥩</div>
+            <div class="icon-box amber">🥣</div>
             <div>
-              <div class="tracker-name">Рацион дня (~1615 ккал)</div>
-              <div class="tracker-meta">131 г белка • Ужин без углеводов за 3–4 ч до сна</div>
+              <div class="tracker-name">Рацион дня (~1552 ккал)</div>
+              <div class="tracker-meta">148 г белка • Ужин без молочки и углеводов</div>
             </div>
           </div>
           <div id="mealsCountText" class="tracker-val">0 / 4</div>
@@ -1329,7 +1327,7 @@
     <!-- TAB 2: РАЦИОН -->
     <main id="tab-diet" class="tab-view">
       <div class="segmented">
-        <button id="segMenuBtn" class="seg-btn active" onclick="switchDietSub('menu')">Меню дня (1615 ккал)</button>
+        <button id="segMenuBtn" class="seg-btn active" onclick="switchDietSub('menu')">Меню дня (1552 ккал)</button>
         <button id="segShopBtn" class="seg-btn" onclick="switchDietSub('shop')">Закупка и готовка</button>
       </div>
 
@@ -1339,29 +1337,29 @@
           <div class="meal-media">
             <img
               src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=80"
-              alt="Геркулес и варёные яйца"
+              alt="Геркулес и обезжиренный творог"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <div class="meal-fallback">🥣🥚<span>ЗАВТРАК • МЕДЛЕННЫЕ УГЛЕВОДЫ</span></div>
+            <div class="meal-fallback">🥣🥛<span>ЗАВТРАК • БЕЛОК + МЕДЛЕННЫЕ УГЛЕВОДЫ</span></div>
             <div class="meal-overlay">
               <div>
-                <div class="meal-tag">Приём 1 • Энергия на ходьбу</div>
+                <div class="meal-tag">Приём 1 • Основной удар по белку</div>
                 <div class="meal-name">Завтрак</div>
               </div>
-              <div class="meal-macros-pill">~385 ккал</div>
+              <div class="meal-macros-pill">~554 ккал</div>
             </div>
           </div>
           <div class="meal-body">
             <ul class="ingredient-list">
+              <li><span>Творог обезжиренный «Красная цена» (БЗМЖ)</span><span class="ing-weight">2 пачки (360 г)</span></li>
               <li><span>Геркулес долгий (сухой вес, запарить кипятком)</span><span class="ing-weight">65 г</span></li>
-              <li><span>Яйца куриные вкрутую (С1/С2)</span><span class="ing-weight">2 шт. (~110 г)</span></li>
               <li><span>Чёрный чай или кофе без сахара</span><span class="ing-weight">0 ккал</span></li>
             </ul>
             <div class="macro-strip">
-              <div><span>Ккал</span><strong>385</strong></div>
-              <div><span>Белки</span><strong>20.5 г</strong></div>
-              <div><span>Жиры</span><strong>15.0 г</strong></div>
-              <div><span>Углеводы</span><strong>41.0 г</strong></div>
+              <div><span>Ккал</span><strong>554</strong></div>
+              <div><span>Белки</span><strong>72.8 г</strong></div>
+              <div><span>Жиры</span><strong>4.7 г</strong></div>
+              <div><span>Углеводы</span><strong>51.9 г</strong></div>
             </div>
           </div>
         </article>
@@ -1370,30 +1368,30 @@
           <div class="meal-media">
             <img
               src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80"
-              alt="Гречка, куриная печень и овощи"
+              alt="Гречка, творог и салат из капусты"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <div class="meal-fallback">🍲🥗<span>ОБЕД • МАКСИМУМ БЕЛКА И ЖЕЛЕЗА</span></div>
+            <div class="meal-fallback">🍲🥗<span>ОБЕД • ЭНЕРГИЯ НА 15 КМ ХОДЬБЫ</span></div>
             <div class="meal-overlay">
               <div>
-                <div class="meal-tag">Приём 2 • Основной заряд</div>
+                <div class="meal-tag">Приём 2 • Гречка + творог + клетчатка</div>
                 <div class="meal-name">Обед</div>
               </div>
-              <div class="meal-macros-pill">~700 ккал</div>
+              <div class="meal-macros-pill">~590 ккал</div>
             </div>
           </div>
           <div class="meal-body">
             <ul class="ingredient-list">
-              <li><span>Куриная печень (вес в сыром виде)</span><span class="ing-weight">200 г</span></li>
               <li><span>Гречка (вес в сухом виде до варки)</span><span class="ing-weight">100 г</span></li>
+              <li><span>Творог обезжиренный «Красная цена» (БЗМЖ)</span><span class="ing-weight">1 пачка (180 г)</span></li>
               <li><span>Капуста белокочанная + тёртая морковь</span><span class="ing-weight">125 г + 50 г</span></li>
-              <li><span>Масло подсолнечное (в салат/готовку)</span><span class="ing-weight">5 г (1 ч. л.)</span></li>
+              <li><span>Масло подсолнечное (в салат)</span><span class="ing-weight">5 г (1 ч. л.)</span></li>
             </ul>
             <div class="macro-strip">
-              <div><span>Ккал</span><strong>700</strong></div>
-              <div><span>Белки</span><strong>55.4 г</strong></div>
-              <div><span>Жиры</span><strong>20.5 г</strong></div>
-              <div><span>Углеводы</span><strong>72.5 г</strong></div>
+              <div><span>Ккал</span><strong>590</strong></div>
+              <div><span>Белки</span><strong>47.7 г</strong></div>
+              <div><span>Жиры</span><strong>8.8 г</strong></div>
+              <div><span>Углеводы</span><strong>77.5 г</strong></div>
             </div>
           </div>
         </article>
@@ -1402,30 +1400,29 @@
           <div class="meal-media">
             <img
               src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80"
-              alt="Белковый ужин с салатом из капусты"
+              alt="Варёные яйца с салатом из капусты и моркови"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <div class="meal-fallback">🍗🥬<span>УЖИН • БЕЗ УГЛЕВОДОВ ПРОТИВ ОТЁКОВ</span></div>
+            <div class="meal-fallback">🥚🥬<span>УЖИН • БЕЗ МОЛОЧКИ И УГЛЕВОДОВ</span></div>
             <div class="meal-overlay">
               <div>
                 <div class="meal-tag">Приём 3 • За 3–4 часа до сна</div>
                 <div class="meal-name">Ужин (Сухое лицо утром)</div>
               </div>
-              <div class="meal-macros-pill">~530 ккал</div>
+              <div class="meal-macros-pill">~408 ккал</div>
             </div>
           </div>
           <div class="meal-body">
             <ul class="ingredient-list">
-              <li><span>Куриная печень (вес в сыром виде)</span><span class="ing-weight">200 г</span></li>
-              <li><span>Яйца куриные вкрутую</span><span class="ing-weight">2 шт. (~110 г)</span></li>
-              <li><span>Капуста белокочанная + морковь</span><span class="ing-weight">125 г + 50 г</span></li>
+              <li><span>Яйца куриные вкрутую (С1/С2)</span><span class="ing-weight">4 шт. (~220 г)</span></li>
+              <li><span>Капуста белокочанная + тёртая морковь</span><span class="ing-weight">125 г + 50 г</span></li>
               <li><span>Масло подсолнечное + соль 50/50 (K/Na)</span><span class="ing-weight">5 г (1 ч. л.)</span></li>
             </ul>
             <div class="macro-strip">
-              <div><span>Ккал</span><strong>530</strong></div>
-              <div><span>Белки</span><strong>55.4 г</strong></div>
-              <div><span>Жиры</span><strong>28.2 г</strong></div>
-              <div><span>Углеводы</span><strong>12.5 г</strong></div>
+              <div><span>Ккал</span><strong>408</strong></div>
+              <div><span>Белки</span><strong>27.8 г</strong></div>
+              <div><span>Жиры</span><strong>27.2 г</strong></div>
+              <div><span>Углеводы</span><strong>11.5 г</strong></div>
             </div>
           </div>
         </article>
@@ -1433,13 +1430,13 @@
         <section class="glass tracker-card">
           <div class="tracker-name" style="margin-bottom:8px;">Сводка суточного рациона (сухой/сырой вес)</div>
           <div class="macro-strip">
-            <div><span>Итого Ккал</span><strong style="color:var(--emerald-bright);">~1615</strong></div>
-            <div><span>Белки</span><strong>~131 г</strong></div>
-            <div><span>Жиры</span><strong>~64 г</strong></div>
-            <div><span>Углеводы</span><strong>~126 г</strong></div>
+            <div><span>Итого Ккал</span><strong style="color:var(--emerald-bright);">~1552</strong></div>
+            <div><span>Белки</span><strong>~148 г</strong></div>
+            <div><span>Жиры</span><strong>~41 г</strong></div>
+            <div><span>Углеводы</span><strong>~141 г</strong></div>
           </div>
           <p class="tracker-meta" style="margin-top:10px;line-height:1.45;">
-            Перекус не требуется: если накрывает голод вечером, пей горячий чёрный чай, пустой бульон со специями или добавь 100 г свежей капусты (~28 ккал). После 3–4 недель чередуй печень с куриными желудками или тушкой курицы.
+            Весь творог (3 пачки = 540 г) съедается в первой половине дня, чтобы избежать инсулиновой задержки воды перед сном. На ужин только 4 яйца и овощи. Если захочется перекусить — пустой чай или 100 г капусты (~28 ккал).
           </p>
         </section>
       </div>
@@ -1447,30 +1444,30 @@
       <!-- Subview: Weekly Shopping & Batch Cooking -->
       <div id="dietSubShop" style="display:none;">
         <div class="section-header" style="margin-top:4px;">
-          <span class="section-title">Цикл готовки (раз в 3.5 дня)</span>
-          <span class="section-badge">Вс + Ср</span>
+          <span class="section-title">Цикл готовки (минимум времени)</span>
+          <span class="section-badge">Без варки мяса</span>
         </div>
 
         <div class="cycle-grid">
           <div class="glass-sm cycle-box">
+            <span class="cycle-badge">Готовка 0 мин</span>
+            <div class="cycle-title">Творог 21 пачка</div>
+            <div class="cycle-desc">Хранится в холодильнике в закрытых пачках всю неделю. Открыл — съел.</div>
+          </div>
+          <div class="glass-sm cycle-box">
             <span class="cycle-badge">1 раз в неделю (Вс)</span>
             <div class="cycle-title">Яйца 28 шт.</div>
-            <div class="cycle-desc">Свари сразу все 28 яиц вкрутую за 10 мин. В скорлупе в холодильнике лежат ровно 7 дней.</div>
+            <div class="cycle-desc">Свари все 28 яиц вкрутую за 10 мин. В скорлупе в холодильнике спокойно лежат 7 дней.</div>
           </div>
           <div class="glass-sm cycle-box">
-            <span class="cycle-badge">Вс + Ср (пополам)</span>
-            <div class="cycle-title">Печень + Гречка</div>
-            <div class="cycle-desc">Готовь 1.4 кг печени и 350 г гречки на 3.5 дня. Вторую половину печени держи в морозилке до среды.</div>
+            <span class="cycle-badge">Вс + Ср (по 350 г)</span>
+            <div class="cycle-title">Гречка на 3.5 дня</div>
+            <div class="cycle-desc">Свари 350 г сухой гречки в воскресенье и 350 г в среду — всегда свежий гарнир.</div>
           </div>
           <div class="glass-sm cycle-box">
-            <span class="cycle-badge">Каждое утро (5 мин)</span>
-            <div class="cycle-title">Геркулес 65 г</div>
-            <div class="cycle-desc">Не вари заранее. Утром залей кипятком на 5–7 минут под крышку — свежая каша без лишней посуды.</div>
-          </div>
-          <div class="glass-sm cycle-box">
-            <span class="cycle-badge">Раз в 2–3 дня</span>
-            <div class="cycle-title">Капуста + Морковь</div>
-            <div class="cycle-desc">Целый кочан хранится 2+ недели. Нашинкуй сразу контейнер на 2–3 дня вперёд.</div>
+            <span class="cycle-badge">Утро (5 мин) + Овощи</span>
+            <div class="cycle-title">Геркулес и салат</div>
+            <div class="cycle-desc">65 г геркулеса заливай кипятком утром на 5 мин. Капусту с морковью шинкуй на 2–3 дня.</div>
           </div>
         </div>
 
@@ -1479,7 +1476,7 @@
             <div class="tracker-title-group">
               <div class="icon-box">🛒</div>
               <div>
-                <div class="tracker-name">Корзина на 7 дней</div>
+                <div class="tracker-name">Корзина на 7 дней (~950–1050 ₽)</div>
                 <div class="tracker-meta">Отмечай прямо в магазине</div>
               </div>
             </div>
@@ -1502,7 +1499,7 @@
       <section class="glass tracker-card" style="margin-top:14px;">
         <div class="tracker-name" style="margin-bottom:4px;">Добавить свой промпт</div>
         <div class="tracker-meta" style="margin-bottom:10px;">Сохранится в памяти браузера</div>
-        <input id="customPromptTitle" class="input-field" placeholder="Название (например: Варианты специй для печени)" />
+        <input id="customPromptTitle" class="input-field" placeholder="Название (например: Заправки для творога на 0 ккал)" />
         <textarea id="customPromptBody" class="textarea-field" placeholder="Вставь текст промпта..."></textarea>
         <button class="pill-btn primary" style="width:100%;margin-top:10px;" onclick="addCustomPrompt()">+ Сохранить промпт</button>
       </section>
@@ -1616,7 +1613,8 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'ascend_os_v1';
+    const STORAGE_KEY = 'ascend_os_v2';
+    const LEGACY_KEY = 'ascend_os_v1';
 
     // Get exact YYYY-MM-DD in Moscow Time (UTC+3)
     function getMSKDateString(dateObj = new Date()) {
@@ -1659,39 +1657,39 @@
         id: 'p1',
         cat: 'Тренинг • Дом без инвентаря',
         title: 'Силовая Пн/Ср/Пт: дельты, шея и пресс',
-        text: 'Составь домашнюю силовую тренировку без тренажёров на 40 минут (для выполнения Пн, Ср, Пт) на жёстком дефиците 1600 ккал. Главные акценты: средние и задние пучки дельт (ширина плеч для V-силуэта), безопасная гипертрофия шеи (сгибания/разгибания с полотенцем/отягощением), верх груди и пресс (скручивания + вакуум). Укажи подходы, повторения, отдых и технику без травм.'
+        text: 'Составь домашнюю силовую тренировку без тренажёров на 40 минут (для выполнения Пн, Ср, Пт) на жёстком дефиците 1550 ккал. Главные акценты: средние и задние пучки дельт (ширина плеч для V-силуэта), безопасная гипертрофия шеи (сгибания/разгибания с полотенцем/отягощением), верх груди и пресс (скручивания + вакуум). Укажи подходы, повторения, отдых и технику без травм.'
       },
       {
         id: 'p2',
-        cat: 'Кухня • Наш рацион',
-        title: '5 способов приготовить 400 г печени без горечи',
-        text: 'У меня в рационе ровно 400 г куриной печени, 100 г сухой гречки, 250 г капусты, 100 г моркови и 10 г подсолнечного масла в день. Дай 5 разных простых рецептов приготовления куриной печени без лишнего масла, муки и сахара, чтобы убрать горечь, сохранить сочность и готовить сразу партией на 3 дня.'
+        cat: 'Кухня • Творог без сахара',
+        title: '5 способов вкусно съесть 540 г обезжиренного творога',
+        text: 'У меня в рационе каждый день 3 пачки обезжиренного творога БЗМЖ (540 г): 2 пачки утром с геркулесом (65 г) и 1 пачка в обед с гречкой (100 г). Дай 5 простых вариантов без сахара, мёда и сметаны (на 0 ккал — корица, ванилин, зелень, чеснок, капля соевого соуса/соли 50/50), чтобы не давиться сухим творогом и не вызывать отёки.'
       },
       {
         id: 'p3',
-        cat: 'Кухня • Вкус на 0 ккал',
-        title: 'Ротация специй для гречки, овсянки и яиц',
-        text: 'Я ем одно и то же каждый день: геркулес 65 г, гречка 100 г, 4 яйца, куриная печень 400 г, капуста с морковью. Подбери 4 разных набора дешёвых специй и соусов с минимальной калорийностью (без сахара и задержки воды), чтобы каждый приём пищи ощущался как новое блюдо.'
+        cat: 'Кухня • Ротация против отёков/акне',
+        title: 'Схема замены 1–2 пачек творога на печень или курицу',
+        text: 'Мой базовый рацион на ~1550 ккал и 148 г белка: 3 пачки обезжиренного творога (540 г), 4 яйца, 100 г сухой гречки, 65 г геркулеса, 250 г капусты, 100 г моркови и 10 г масла. Распиши точные замены в граммах, если я захочу заменить 1 или 2 пачки творога на куриную печень, куриное филе или рыбу путассу без выхода за 1550–1600 ккал.'
       },
       {
         id: 'p4',
         cat: 'Сушка • Анти-плато',
         title: 'Протокол углеводного рефида при остановке веса',
-        text: 'Я вешу [ВПИШИ ТЕКУЩИЙ ВЕС] кг при росте 175 см, иду на 1600 ккал и 15 км ходьбы в день. Вес стоит 10 дней. Распиши безопасный 2-дневный углеводный рефид на моих базовых продуктах (гречка, геркулес, картофель, яйца, печень), чтобы разогнать лептин и слить кортизольную воду без отката по жиру.'
+        text: 'Я вешу [ВПИШИ ТЕКУЩИЙ ВЕС] кг при росте 175 см, иду на 1550 ккал и 15 км ходьбы в день. Вес стоит 10 дней. Распиши безопасный 2-дневный углеводный рефид на моих базовых продуктах (гречка, геркулес, картофель, творог 0%, яйца), чтобы разогнать лептин и слить кортизольную воду без отката по жиру.'
       },
       {
         id: 'p5',
         cat: 'Сушка • Коррекция на 85 кг',
         title: 'Пересчёт граммовок при достижении 85 кг',
-        text: 'Мой вес снизился до 85 кг (рост 175 см, 15 км ходьбы в день). Пересчитай мой базовый рацион (куриная печень, яйца, гречка, геркулес, капуста, морковь, масло) с 1615 ккал на ~1480–1500 ккал так, чтобы сохранить не менее 130 г белка и не потерять мышцы плеч и шеи.'
+        text: 'Мой вес снизился до 85 кг (рост 175 см, 15 км ходьбы в день). Пересчитай мой базовый рацион (3 пачки обезжиренного творога 540 г, 4 яйца, 100 г сухой гречки, 65 г геркулеса, капуста, морковь, масло) с 1552 ккал на ~1430–1450 ккал так, чтобы сохранить не менее 140 г белка и не потерять мышцы плеч и шеи.'
       }
     ];
 
     const GROCERY_ITEMS = [
-      { id: 'g1', label: 'Куриная печень — 2.8 кг', sub: '3 упаковки по ~900–950 г (по 400 г/день)' },
-      { id: 'g2', label: 'Яйца куриные С1/С2 — 3 десятка', sub: '28 шт. на неделю (4 шт./день) + 2 запас' },
-      { id: 'g3', label: 'Гречка — 1 пачка (800–900 г)', sub: 'По 100 г сухой крупы в день (700 г/нед)' },
-      { id: 'g4', label: 'Геркулес долгий — 1 пачка (700–800 г)', sub: 'По 65 г сухого в день (455 г/нед)' },
+      { id: 'g1', label: 'Творог обезжиренный «Красная цена» БЗМЖ — 21 пачка', sub: 'По 180 г (3 пачки / 540 г в день, строго без ЗМЖ)' },
+      { id: 'g2', label: 'Яйца куриные С1/С2 — 3 десятка', sub: '28 шт. на неделю (4 шт. на ужин) + 2 запас' },
+      { id: 'g3', label: 'Гречка — 1 пачка (800–900 г)', sub: 'По 100 г сухой крупы на обед (700 г/нед)' },
+      { id: 'g4', label: 'Геркулес долгий — 1 пачка (700–800 г)', sub: 'По 65 г сухого на завтрак (455 г/нед)' },
       { id: 'g5', label: 'Капуста белокочанная — 1 кочан (~2 кг)', sub: 'По 250 г в день на обед и ужин' },
       { id: 'g6', label: 'Морковь — 700–800 г (4–5 шт.)', sub: 'По 100 г в день в салат' },
       { id: 'g7', label: 'Масло подсолнечное — 1 бутылка', sub: 'Расход 10 г (2 ч. л.) в день' },
@@ -1775,19 +1773,45 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        const base = createInitialState();
-        return {
-          ...base,
-          ...parsed,
-          today: {
-            ...base.today,
-            ...(parsed.today || {}),
-            meals: { ...base.today.meals, ...(parsed.today?.meals || {}) },
-            routines: { ...base.today.routines, ...(parsed.today?.routines || {}) }
-          }
-        };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const base = createInitialState();
+          return {
+            ...base,
+            ...parsed,
+            today: {
+              ...base.today,
+              ...(parsed.today || {}),
+              meals: { ...base.today.meals, ...(parsed.today?.meals || {}) },
+              routines: { ...base.today.routines, ...(parsed.today?.routines || {}) }
+            }
+          };
+        }
+        // Migrate personal progress from v1 if exists
+        const legacyRaw = localStorage.getItem(LEGACY_KEY);
+        if (legacyRaw) {
+          const leg = JSON.parse(legacyRaw);
+          const base = createInitialState();
+          return {
+            ...base,
+            startDate: leg.startDate || base.startDate,
+            lastActiveDate: leg.lastActiveDate || base.lastActiveDate,
+            waterTarget: leg.waterTarget || base.waterTarget,
+            walkTarget: leg.walkTarget || base.walkTarget,
+            today: {
+              ...base.today,
+              water: leg.today?.water || 0,
+              walkKm: leg.today?.walkKm || 0,
+              meals: { ...base.today.meals, ...(leg.today?.meals || {}) },
+              routines: { ...base.today.routines, ...(leg.today?.routines || {}) }
+            },
+            history: leg.history || {},
+            upgradeChecked: leg.upgradeChecked || {},
+            customPrompts: leg.customPrompts || [],
+            weights: Array.isArray(leg.weights) && leg.weights.length ? leg.weights : base.weights
+          };
+        }
+        return createInitialState();
       } catch (e) {
         return createInitialState();
       }
@@ -1970,7 +1994,7 @@
       }
 
       document.getElementById('heroSub').textContent =
-        `Цель: 1615 ккал • ${state.walkTarget} км ходьбы • ${(state.waterTarget * 0.35).toFixed(1)} л воды`;
+        `Цель: 1552 ккал • ${state.walkTarget} км ходьбы • ${(state.waterTarget * 0.35).toFixed(1)} л воды`;
 
       // Water
       const wCount = state.today.water || 0;
@@ -1998,12 +2022,12 @@
       document.getElementById('walkSubStats').textContent = `~${steps.toLocaleString('ru-RU')} шагов • ~${burned} ккал сожжено`;
       document.getElementById('walkBarFill').style.width = Math.min(100, (km / kmTarget) * 100) + '%';
 
-      // Meals checklist
+      // Meals checklist (3 packs cottage cheese + 4 eggs + oats + buckwheat + veg)
       const mealItems = [
-        { key: 'breakfast', label: 'Завтрак: геркулес 65 г + 2 яйца', sub: 'Чай/кофе без сахара', kcal: '385 ккал' },
-        { key: 'lunch', label: 'Обед: гречка 100 г + печень 200 г + салат', sub: 'Капуста 125 г, морковь 50 г, масло 5 г', kcal: '700 ккал' },
-        { key: 'dinner', label: 'Ужин: печень 200 г + 2 яйца + салат', sub: 'Без углеводов за 3–4 ч до сна', kcal: '530 ккал' },
-        { key: 'salt', label: 'Соль 50/50 (K/Na) + 0 г сахара', sub: 'Контроль отёчности лица', kcal: 'Баланс' }
+        { key: 'breakfast', label: 'Завтрак: 2 пачки творога 0% + геркулес 65 г', sub: '360 г творога БЗМЖ + чай/кофе без сахара', kcal: '554 ккал' },
+        { key: 'lunch', label: 'Обед: гречка 100 г + 1 пачка творога + салат', sub: '180 г творога, капуста 125 г, морковь 50 г, масло 5 г', kcal: '590 ккал' },
+        { key: 'dinner', label: 'Ужин: 4 варёных яйца + салат с маслом', sub: 'Без творога и углеводов за 3–4 ч до сна', kcal: '408 ккал' },
+        { key: 'salt', label: 'Соль 50/50 (K/Na) + 0 г сахара', sub: 'Контроль отёчности лица и акне', kcal: 'Баланс' }
       ];
       const mDone = mealItems.filter(m => state.today.meals[m.key]).length;
       document.getElementById('mealsCountText').textContent = `${mDone} / ${mealItems.length}`;
